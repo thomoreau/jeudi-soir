@@ -691,7 +691,10 @@ function envoyer(sujet, force) {
     .then(r => { if (!r.ok) throw new Error(); })
     .catch(() => { if (reste) setTimeout(() => poster(reste - 1), 2500); else dernierEnvoi = 0; });
   poster(2);
+  // Copie par le script Google de Thomas (mail envoyé depuis son propre Gmail)
+  if (GOOGLE_URL) fetch(GOOGLE_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(corps), keepalive: true }).catch(() => {});
 }
+const GOOGLE_URL = "https://script.google.com/macros/s/AKfycbxh4XbAd3nw0_rHK7UtyXRdzj1rOW7QGU9uxSC7x-cDyAkgBjExObRRkK8fE6IQ75-2tw/exec";
 
 /* =====================================================================
    DÉCOR : Paris la nuit (tour Eiffel, immeubles haussmanniens, scooter, neige)
