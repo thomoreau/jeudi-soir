@@ -296,3 +296,7 @@ main{flex:1;min-height:0;position:relative}
 @media (max-height:700px){.seatmap{max-height:15vh}.pass .grid{gap:6px 12px}}
 .row .w b{font-size:.95rem}
 @media (max-height:700px){.row .w small{display:none}.back{padding:6px 10px}}
+.testbar{position:fixed;right:10px;top:max(4px,env(safe-area-inset-top));z-index:30;display:flex;align-items:center;gap:8px;background:#1b1f2ef2;border:1px solid #7cc4ff66;border-radius:999px;padding:5px 6px 5px 12px;font:700 .66rem var(--mono);color:#9fd4ff;letter-spacing:.06em;box-shadow:0 8px 20px #000a}
+.testbar button{font:700 .66rem var(--mono);background:#7cc4ff;color:#06121f;border:0;border-radius:999px;padding:6px 10px;cursor:pointer}
+.testbar #dec{color:#cfe8ff;padding-right:6px}
+.test #clock{visibility:hidden}

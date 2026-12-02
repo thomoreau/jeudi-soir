@@ -51,7 +51,7 @@ const TEXTES = {
     paraphe: "K.",
     bouton: "Parapher",
     articles: [
-      "Tout retard de plus de 5 minutes est puni d'une sanction tirée au hasard.",
+      "Tout retard de plus d'1 minute est puni d'une sanction tirée au hasard.",
       "Il est formellement interdit d'aller au bar « L'Avant-Comptoir de la Terre ».",
       "Le casque est obligatoirement mis par le chauffeur. La passagère est chargée de bien s'accrocher.",
       "Les horaires ne peuvent être modifiés que si les deux amoureux se sont mis d'accord."
@@ -168,11 +168,17 @@ const JOURS = {
     }
   }
 };
-const TOLERANCE = 5; // minutes de retard tolérées avant sanction
+const TOLERANCE = 1; // minutes de retard tolérées avant sanction
 /* =========================== FIN DES TEXTES =========================== */
 
 const W3F_KEY = "891a4803-9d12-4b21-8b51-e94873bcd39b";
-const CLE = "programme-rdv3b";
+/* Mode test : ?test dans l'adresse. Le programme démarre aujourd'hui, la 1re étape est déjà en retard. */
+const TEST = new URLSearchParams(location.search).has("test");
+const CLE = TEST ? "programme-test" : "programme-rdv3b";
+if (TEST) try { localStorage.removeItem(CLE); } catch (e) {}
+const T0 = Date.now();
+let decalage = 0;
+const maintenant = () => Date.now() + decalage;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const stage = $("#stage");
@@ -192,8 +198,18 @@ function note(titre, txt) {
   garder();
 }
 const depuis = t => { const s = Math.round((Date.now() - t) / 1000); return (s >= 60 ? Math.floor(s / 60) + " min " : "") + (s % 60) + " s"; };
-const etapes = () => JOURS[S.jour].programmes[S.choix];
-const quand = h => { const [y, m, d] = JOURS[S.jour].date.split("-"); return new Date(+y, m - 1, +d, +h.slice(0, 2), +h.slice(3)); };
+const etapes = () => {
+  const brut = JOURS[S.jour].programmes[S.choix];
+  if (!TEST) return brut;
+  // Mode test : on décale tout le programme pour que la 1re étape soit déjà en retard de 3 min
+  const m = h => +h.slice(0, 2) * 60 + +h.slice(3), base = m(brut[1].h) + 3;
+  return brut.map(x => ({ ...x, h: hm(new Date(T0 + (m(x.h) - base) * 60000)) }));
+};
+const minutes = h => +h.slice(0, 2) * 60 + +h.slice(3);
+const quand = h => {
+  if (TEST) { const d = new Date(T0); d.setHours(+h.slice(0, 2), +h.slice(3), 0, 0); if (d - T0 < -12 * 3600000) d.setDate(d.getDate() + 1); if (d - T0 > 12 * 3600000) d.setDate(d.getDate() - 1); return d; }
+  const [y, m, d] = JOURS[S.jour].date.split("-"); return new Date(+y, m - 1, +d, +h.slice(0, 2), +h.slice(3));
+};
 const limite = k => { const p = etapes(); return (p[k + 1] || p[k]).h; };
 
 /* ---------- Horloge ---------- */
@@ -478,7 +494,7 @@ function billet() {
     </div>`, () => {
     const cible = quand(p[0].h);
     const tick = () => {
-      const s = Math.max(0, Math.round((cible - Date.now()) / 1000));
+      const s = Math.max(0, Math.round((cible - maintenant()) / 1000));
       const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
       $("#cd").innerHTML = v.map((n, i) => `<div><b>${String(n).padStart(2, "0")}</b><small>${["jours", "heures", "min", "sec"][i]}</small></div>`).join("");
     };
@@ -503,7 +519,7 @@ function agenda() {
 
 /* ============ 8. Suivi du jour J ============ */
 function statut(k) {
-  const U = T.suivi, lim = limite(k), diff = Math.round((Date.now() - quand(lim)) / 60000);
+  const U = T.suivi, lim = limite(k), diff = Math.round((maintenant() - quand(lim)) / 60000);
   if (diff < -12 * 60) return { c: "wait", txt: fill(U.prevu, { jour: JOURS[S.jour].long.split(" ").slice(0, 2).join(" ") }), diff };
   if (diff < 0) { const m = -diff; return { c: "soon", txt: fill(U.reste, { m: m >= 60 ? Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") : m + " min" }), diff }; }
   if (diff <= TOLERANCE) return { c: "ok", txt: U.limite, diff };
@@ -655,7 +671,7 @@ function envoyer(sujet) {
   dernierEnvoi = Date.now();
   const p = etapes(), j = JOURS[S.jour];
   const corps = {
-    access_key: W3F_KEY, subject: sujet, from_name: "Programme officiel",
+    access_key: W3F_KEY, subject: (TEST ? "🧪 TEST · " : "") + sujet, from_name: "Programme officiel",
     "RÉSUMÉ": `${j.long} · ${S.resume}\n` + p.map((x, k) => { const f = S.faits[k]; return x.h + "  " + x.titre + " — " + x.lieu + (f ? "  ✓ " + f.h + (f.sanction ? "  ⚠ " + f.perdant + " : " + f.sanction : "") : ""); }).join("\n"),
     "Ton lien de suivi (pour ton téléphone)": location.origin + location.pathname + "?suivi=" + S.jour + "-" + S.choix,
     ...S.journal, "Durée du parcours": depuis(S.debut)
@@ -871,6 +887,15 @@ const FX = (() => {
     pluie() { for (let i = 0; i < 140; i++) P.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .6, vx: (Math.random() - .5) * 2, vy: Math.random() * 2, r: 0, vr: (Math.random() - .5) * .3, w: 5 + Math.random() * 7, c: cols[Math.random() * 5 | 0], l: 1.4, s: Math.random() < .3 }); go(); }
   };
 })();
+
+/* ---------- Barre du mode test ---------- */
+if (TEST) {
+  const bar = document.createElement("div");
+  bar.className = "testbar"; document.body.classList.add("test");
+  bar.innerHTML = `<span>🧪 Mode test</span><button type="button" id="plus">⏩ +10 min</button><span id="dec">+0 min</span>`;
+  document.body.appendChild(bar);
+  $("#plus").onclick = () => { decalage += 600000; $("#dec").textContent = "+" + decalage / 60000 + " min"; if ($(".now")) suivi(); };
+}
 
 /* ---------- Démarrage ---------- */
 (function start() {
