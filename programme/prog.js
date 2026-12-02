@@ -193,7 +193,7 @@ try { S = JSON.parse(localStorage.getItem(CLE)) || neuf(); } catch (e) { S = neu
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} };
 function note(titre, txt) {
   const n = Object.keys(S.journal).length + 1;
-  S.journal[String(n).padStart(2, "0") + " · " + titre] = txt + "  [" + new Date().toLocaleTimeString("fr-FR") + "]";
+  S.journal[String(n).padStart(3, "0") + " · " + titre] = txt + "  [" + new Date().toLocaleTimeString("fr-FR") + "]";
   garder();
 }
 const depuis = t => { const s = Math.round((Date.now() - t) / 1000); return (s >= 60 ? Math.floor(s / 60) + " min " : "") + (s % 60) + " s"; };
@@ -217,13 +217,20 @@ tickClock(); setInterval(tickClock, 1000);
 
 /* ---------- Changement d'écran ---------- */
 let timers = [];
+const NOMS = ["Enveloppe", "Lettre", "Choix du créneau", "Choix de l'activité", "Feuille de route", "Règlement", "Signature", "Billet", "Suivi du jour J"];
+let ecranNom = null, ecranDepuis = Date.now();
 function ecran(niveau, html, init, retour) {
   timers.forEach(clearInterval); timers = [];
+  const nom = NOMS[niveau] + (niveau === 8 && S.jour && S.choix && S.faits.length >= etapes().length ? " (fin)" : "");
+  if (nom !== ecranNom) {
+    note("Écran", nom + (ecranNom ? "  ← après " + depuis(ecranDepuis) + " sur « " + ecranNom + " »" : ""));
+    ecranNom = nom; ecranDepuis = Date.now();
+  }
   $("#flow").style.width = Math.min(100, niveau / 8 * 100) + "%";
   CIEL.cam = niveau;
   const pose = () => {
     stage.innerHTML = `<section class="screen">${retour ? `<button class="back" id="retour">${T.retour}</button>` : ""}${html}</section>`;
-    if (retour) $("#retour").onclick = () => { vib(8); retour(); };
+    if (retour) $("#retour").onclick = () => { vib(8); note("Retour", "Bouton ← Retour depuis « " + ecranNom + " »"); retour(); };
     init && init(stage.firstElementChild);
   };
   const vieux = stage.firstElementChild;
@@ -665,14 +672,16 @@ function mission() {
 
 /* ---------- Mail récap (uniquement depuis le site en ligne) ---------- */
 let dernierEnvoi = 0;
-function envoyer(sujet) {
-  if (!location.hostname.endsWith("github.io") || Date.now() - dernierEnvoi < 15000) return;
-  dernierEnvoi = Date.now();
-  const p = etapes(), j = JOURS[S.jour];
+let envoyeA = 0;
+function envoyer(sujet, force) {
+  if (!location.hostname.endsWith("github.io") || (!force && Date.now() - dernierEnvoi < 15000)) return;
+  dernierEnvoi = Date.now(); envoyeA = Object.keys(S.journal).length;
+  const pret = S.jour && S.choix, p = pret ? etapes() : [], j = JOURS[S.jour] || {};
   const corps = {
     access_key: W3F_KEY, subject: (TEST ? "🧪 TEST · " : "") + sujet, from_name: "Programme officiel",
-    "RÉSUMÉ": `${j.long} · ${S.resume}\n` + p.map((x, k) => { const f = S.faits[k]; return x.h + "  " + x.titre + " — " + x.lieu + (f ? "  ✓ " + f.h + (f.sanction ? "  ⚠ " + f.perdant + " : " + f.sanction : "") : ""); }).join("\n"),
-    "Ton lien de suivi (pour ton téléphone)": location.origin + location.pathname + "?suivi=" + S.jour + "-" + S.choix,
+    "Où elle en est": (S.signe ? "Programme signé" : "Pas encore signé") + " · dernier écran : " + (ecranNom || "?"),
+    "RÉSUMÉ": !pret ? "Pas encore de créneau et d'activité choisis." : `${j.long} · ${S.resume}\n` + p.map((x, k) => { const f = S.faits[k]; return x.h + "  " + x.titre + " — " + x.lieu + (f ? "  ✓ " + f.h + (f.sanction ? "  ⚠ " + f.perdant + " : " + f.sanction : "") : ""); }).join("\n"),
+    "Ton lien de suivi (pour ton téléphone)": pret ? location.origin + location.pathname + "?suivi=" + S.jour + "-" + S.choix : "—",
     ...S.journal, "Durée du parcours": depuis(S.debut)
   };
   const poster = reste => fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corps), keepalive: true })
@@ -895,6 +904,22 @@ if (TEST) {
   document.body.appendChild(bar);
   $("#plus").onclick = () => { decalage += 600000; $("#dec").textContent = "+" + decalage / 60000 + " min"; if ($(".now")) suivi(); };
 }
+
+/* ---------- Mail de visite : envoyé quand elle quitte ou ferme le site ---------- */
+(function visite() {
+  const ua = navigator.userAgent, appareil = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? "Android" : /Mac/.test(ua) ? "Mac" : /Windows/.test(ua) ? "PC Windows" : "Autre";
+  S.visites = (S.visites || 0) + 1; garder();
+  note("Nouvelle visite", "Visite n°" + S.visites + " · " + appareil + " · " + new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }));
+  envoyeA = 0;
+  const debutVisite = Date.now();
+  const partir = raison => {
+    if (Object.keys(S.journal).length <= envoyeA) return; // rien de neuf depuis le dernier mail
+    note("Départ", raison + " après " + depuis(debutVisite) + " · dernier écran : « " + ecranNom + " »");
+    envoyer("👀 Visite de Klara n°" + S.visites + " : " + (S.signe ? "programme signé" : "arrêtée à « " + ecranNom + " »"), true);
+  };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") partir("A quitté la page"); });
+  addEventListener("pagehide", () => partir("A fermé la page"));
+})();
 
 /* ---------- Démarrage ---------- */
 (function start() {
