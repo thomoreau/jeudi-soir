@@ -209,7 +209,8 @@ const quand = h => {
   if (TEST) { const d = new Date(T0); d.setHours(+h.slice(0, 2), +h.slice(3), 0, 0); if (d - T0 < -12 * 3600000) d.setDate(d.getDate() + 1); if (d - T0 > 12 * 3600000) d.setDate(d.getDate() - 1); return d; }
   const [y, m, d] = JOURS[S.jour].date.split("-"); return new Date(+y, m - 1, +d, +h.slice(0, 2), +h.slice(3));
 };
-const limite = k => { const p = etapes(); return (p[k + 1] || p[k]).h; };
+/* Heure limite d'une étape : sa propre heure + la tolérance (ex. récupération 13:30 → valider avant 13:31). */
+const limite = k => { const d = quand(etapes()[k].h); return hm(new Date(d.getTime() + TOLERANCE * 60000)); };
 
 /* ---------- Horloge ---------- */
 const tickClock = () => { $("#clock").textContent = new Date().toLocaleTimeString("fr-FR"); };
@@ -525,11 +526,12 @@ function agenda() {
 
 /* ============ 8. Suivi du jour J ============ */
 function statut(k) {
-  const U = T.suivi, lim = limite(k), diff = Math.round((maintenant() - quand(lim)) / 60000);
-  if (diff < -12 * 60) return { c: "wait", txt: fill(U.prevu, { jour: JOURS[S.jour].long.split(" ").slice(0, 2).join(" ") }), diff };
-  if (diff < 0) { const m = -diff; return { c: "soon", txt: fill(U.reste, { m: m >= 60 ? Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") : m + " min" }), diff }; }
-  if (diff <= TOLERANCE) return { c: "ok", txt: U.limite, diff };
-  return { c: "late", txt: fill(U.retard, { m: diff }), diff };
+  const U = T.suivi, ms = maintenant() - quand(etapes()[k].h), avantLimite = TOLERANCE * 60000 - ms;
+  if (ms < -12 * 3600000) return { c: "wait", txt: fill(U.prevu, { jour: JOURS[S.jour].long.split(" ").slice(0, 2).join(" ") }), diff: 0 };
+  if (ms < 0) { const m = Math.ceil(-ms / 60000); return { c: "soon", txt: fill(U.reste, { m: m >= 60 ? Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") : m + " min" }), diff: 0 }; }
+  if (avantLimite > 0) return { c: "ok", txt: U.limite, diff: 0 };
+  const m = Math.max(1, Math.floor(ms / 60000));
+  return { c: "late", txt: fill(U.retard, { m }), diff: m, retard: true };
 }
 function suivi() {
   const U = T.suivi, p = etapes(), n = S.faits.length, total = p.length;
@@ -549,7 +551,7 @@ function suivi() {
         <div class="lim">${fill(U.avant, { h: limite(n) })}</div>
       </div>
       <div class="panel list">
-        ${p.map((x, k) => { const f = S.faits[k]; return `<div class="li ${f ? "done" : k === n ? "cur" : ""}"><span class="c">${f ? (f.sanction ? "!" : "✓") : ""}</span><time>${x.h}</time><span>${x.titre}</span>${f ? `<em class="${f.ecart > TOLERANCE ? "late" : ""}">${f.h}</em>` : "<em></em>"}</div>`; }).join("")}
+        ${p.map((x, k) => { const f = S.faits[k]; return `<div class="li ${f ? "done" : k === n ? "cur" : ""}"><span class="c">${f ? (f.sanction ? "!" : "✓") : ""}</span><time>${x.h}</time><span>${x.titre}</span>${f ? `<em class="${f.retard ? "late" : ""}">${f.h}</em>` : "<em></em>"}</div>`; }).join("")}
       </div>
     </div>
     <div class="actions">
@@ -559,11 +561,11 @@ function suivi() {
     requestAnimationFrame(() => setTimeout(() => { $("#fg").style.strokeDashoffset = C * (1 - pc / 100); compteur($("#pc"), Math.max(0, pc - 25), pc); }, 60));
     timers.push(setInterval(() => { const s2 = statut(n); $("#badge").className = "badge " + s2.c; $("#badge").textContent = s2.txt; }, 15000));
     $("#ok").onclick = () => {
-      const ecart = Math.max(0, statut(n).diff);
-      const f = { h: hm(new Date()), ecart };
+      const st2 = statut(n), ecart = st2.diff, enRetard = !!st2.retard;
+      const f = { h: hm(new Date()), ecart, retard: enRetard };
       S.faits.push(f); garder();
-      note("Jour J · " + e.titre, "validée à " + f.h + (ecart > TOLERANCE ? " (" + ecart + " min de retard)" : " (dans les temps)"));
-      if (ecart > TOLERANCE) { vib([80, 60, 80]); return tribunal(ecart, e.titre, f); }
+      note("Jour J · " + e.titre, "validée à " + f.h + (enRetard ? " (" + ecart + " min de retard)" : " (dans les temps)"));
+      if (enRetard) { vib([80, 60, 80]); return tribunal(ecart, e.titre, f); }
       const r = $("#ok").getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top, 70); vib([20, 30, 20]);
       suivi();
     };
@@ -653,7 +655,7 @@ function defile(el, items, duree, fin) {
 }
 
 function mission() {
-  const U = T.suivi, p = etapes(), ok = S.faits.filter(f => f.ecart <= TOLERANCE).length;
+  const U = T.suivi, p = etapes(), ok = S.faits.filter(f => !f.retard).length;
   const sanctions = S.faits.map((f, k) => f.sanction ? { ...f, etape: p[k].titre } : null).filter(Boolean);
   ecran(8, `
     <div class="body fin">
