@@ -201,7 +201,7 @@ const etapes = () => {
   const brut = JOURS[S.jour].programmes[S.choix];
   if (!TEST) return brut;
   // Mode test : on décale tout le programme pour que la 1re étape soit déjà en retard de 3 min
-  const m = h => +h.slice(0, 2) * 60 + +h.slice(3), base = m(brut[1].h) + 3;
+  const m = h => +h.slice(0, 2) * 60 + +h.slice(3), base = m(brut[0].h) + 3;
   return brut.map(x => ({ ...x, h: hm(new Date(T0 + (m(x.h) - base) * 60000)) }));
 };
 const minutes = h => +h.slice(0, 2) * 60 + +h.slice(3);
