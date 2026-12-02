@@ -1,6 +1,6 @@
 /* =====================================================================
    PROGRAMME OFFICIEL : TOUS LES TEXTES SONT DANS CE BLOC
-   Une valeur écrite { lumieres: "…", sapin: "…" } change selon l'activité choisie.
+   Les mots entre <em>…</em> s'affichent en doré italique.
    ===================================================================== */
 const TEXTES = {
   enveloppe: {
@@ -14,19 +14,20 @@ const TEXTES = {
   lettre: {
     monogramme: "T ✦ K",
     ref: "Réf. RDV-003",
-    surtitre: "Ordre de mission n°3",
+    surtitre: "Rendez-vous romantique n°3",
     titre: "Programme officiel",
     tampon: "Urgent",
     salut: "Chère Klara,",
     paragraphes: [
-      "Suite aux incidents logistiques constatés lors de la dernière recherche de vin chaud (plusieurs bars visités, aucun retenu, un pilote de scooter à court d'idées), la direction a pris ses responsabilités.",
-      "Désormais, chaque rendez-vous suivra un programme précis : horaires fixes, lieux repérés à l'avance, aucune errance tolérée."
+      "Pour ne plus rater l'organisation et pouvoir se concentrer sur ce qui importe (toi).",
+      "Notre prochain rendez-vous sera rythmé par un programme précis, qu'on devra respecter sous peine de sanctions."
     ],
-    objet: "Objet : choisir ton créneau, valider le programme, signer le règlement.",
+    objet: "PS : choisir ton créneau, valider le programme, signer le règlement.",
     signature: "Thomas",
-    fonction: "Directeur de l'organisation",
+    fonction: "Le Grisson",
     bouton: "Ouvrir le dossier"
   },
+  retour: "← Retour",
   depart: {
     surtitre: "Étape 1 · Le créneau",
     titre: "Choisis ton <em>départ</em>",
@@ -37,25 +38,23 @@ const TEXTES = {
     choisi: "EMBARQUE",
     bouton: "Embarquer sur ce créneau"
   },
-  choix: { surtitre: "Étape 2 · L'activité", bouton: "Valider ce choix", retour: "Changer de jour" },
+  choix: { surtitre: "Étape 2 · L'activité", bouton: "Valider ce choix" },
   programme: {
-    surtitre: "Étape 3 · La feuille de route",
+    surtitre: "Étape 3 · L'organisation",
     titre: "Ta feuille de <em>route</em>",
     transport: "🛵 Scooter",
     bouton: "Lire le règlement"
   },
   reglement: {
     surtitre: "Étape 4 · Le règlement",
-    titre: "Paraphe chaque <em>article</em>",
+    titre: "Paraphe chaque <em>règle</em>",
     paraphe: "K.",
     bouton: "Parapher",
-    boutonFin: "Passer à la signature",
     articles: [
-      "Tout retard de plus de 5 minutes est puni d'un vin chaud offert par le retardataire.",
-      "Il est formellement interdit de prononcer la phrase « on improvise ».",
-      "Le casque est obligatoire. La coiffure, elle, n'est pas garantie.",
-      "Les horaires ne peuvent être modifiés que d'un commun accord, ou en cas de neige.",
-      "Le mot « bootycall » est réservé à un usage strictement linguistique."
+      "Tout retard de plus de 5 minutes est puni d'une sanction tirée au hasard.",
+      "Il est formellement interdit d'aller au bar « L'Avant-Comptoir de la Terre ».",
+      "Le casque est obligatoirement mis par le chauffeur. La passagère est chargée de bien s'accrocher.",
+      "Les horaires ne peuvent être modifiés que si les deux amoureux se sont mis d'accord."
     ]
   },
   signature: {
@@ -64,7 +63,6 @@ const TEXTES = {
     mention: "Lu et approuvé,",
     effacer: "Effacer",
     ligne: "Signature de Klara",
-    autres: "Un autre créneau te va aussi ? (facultatif)",
     bouton: "Signer et valider",
     manque: "Il manque ta signature."
   },
@@ -73,12 +71,15 @@ const TEXTES = {
     code: "RDV-003",
     passagere: "Klara", passagereRole: "Passagère",
     pilote: "Thomas", piloteRole: "Pilote",
+    siegePilote: "PILOTE · 1A",
+    siegePassagere: "KLARA · 1B",
+    taPlace: "ta place",
     tampon: "Validé",
     compte: "Décollage dans",
     boutonSuivi: "Ouvrir le suivi du jour J",
     boutonAgenda: "Ajouter à mon agenda",
     modifier: "Modifier mon choix",
-    titreAgenda: "Programme officiel avec Thomas"
+    titreAgenda: "Rendez-vous romantique avec Thomas"
   },
   suivi: {
     surtitre: "Jour J",
@@ -87,94 +88,91 @@ const TEXTES = {
     annuler: "Annuler la dernière étape",
     retour: "Retour au billet",
     prevu: "Prévu le {jour}",
-    dans: "Dans {m}",
-    alheure: "Pile à l'heure",
+    avant: "À valider avant {h}",
+    reste: "Il reste {m}",
+    limite: "Dernières minutes !",
     retard: "En retard de {m} min",
-    fait: "fait à {h}",
     finTitre: "Mission <em>accomplie</em>",
     finAlheure: "Étapes à l'heure",
-    finRetard: "Minutes de retard",
+    finSanctions: "Sanctions",
     finParfait: "Organisation parfaite. Aucune errance, aucun bar introuvable. La direction est fière.",
-    finAvecRetard: "Retard constaté à l'étape « {etape} ». Article 1 appliqué : un vin chaud est dû.",
+    finAvecRetard: "Sanctions appliquées pendant la soirée :",
     finBouton: "Revoir le programme"
+  },
+  sanction: {
+    surtitre: "Article 1 · Sanction",
+    titre: "Retard de <em>{m} min</em>",
+    texte: "Posez chacun un doigt sur l'écran et ne bougez plus. Le hasard désigne le perdant.",
+    attente: "Deux doigts, deux personnes",
+    compte: "Ne bougez plus…",
+    perdant: "Perdant",
+    qui: "C'était le doigt de qui ?",
+    solo: "Pas possible ? Tirage au sort",
+    tirage: "Le hasard désigne…",
+    roue: "Sanction tirée au sort",
+    accepter: "Sanction acceptée",
+    noms: ["Klara", "Thomas"],
+    liste: [
+      "Un shot 🥃",
+      "Croquer dans un morceau de gingembre 🫚",
+      "Parler à un inconnu dans la rue pendant 1 minute 🗣️",
+      "Chanter le refrain d'une chanson de Brassens, Aznavour ou Piaf 🎶",
+      "Faire un compliment à un inconnu 💐",
+      "Commander la prochaine boisson avec un accent imposé par le gagnant 🎭",
+      "Un shot, mais c'est le gagnant qui choisit lequel 🥃"
+    ]
   }
 };
+
+/* Les 2 activités possibles, proposées pour chaque créneau */
+const ACTIVITES = {
+  tennis: { ico: "🎾", t: "Tennis", d: "Grand terrain, longs échanges, excuses faciles en cas de défaite." },
+  marche: { ico: "🥨", t: "Un marché de Noël", d: "Chalets, bretzels, guirlandes. Le vin chaud attendra l'étape suivante." }
+};
+const RECUP = (h) => ({ h, titre: "Récupération chez toi", lieu: "Scooter · casque à mettre par le pilote", note: "Le pilote est déjà garé. Il connaît l'itinéraire." });
+const TENNIS = (h) => ({ h, titre: "Match de tennis", lieu: "Court couvert réservé", note: "1 h de jeu." });
+const MARCHE = (h) => ({ h, titre: "Marché de Noël", lieu: "Marché repéré à l'avance", note: "Balade, chalets et bretzels. Pas une minute d'errance." });
+const VINCHAUD = (h) => ({ h, titre: "Vin chaud vs Ricard", lieu: "Bar repéré, testé et validé", note: "Nom révélé sur place. Le lieu a été inspecté en amont." });
 
 const JOURS = {
   ven: {
     tableau: "VEN 04", long: "Vendredi 4 décembre", date: "2026-12-04", plage: "18:00–20:00",
-    titre: "Verre + activité", sous: "Le vin chaud prend sa revanche",
-    question: "Ton activité de <em>18h</em>",
-    intro: "Trois options, toutes repérées à l'avance.",
-    options: [
-      { id: "lumieres", ico: "🎄", t: "Tour des illuminations", d: "En scooter : Concorde, Champs-Élysées, Trocadéro. Paris version Noël." },
-      { id: "sapin", ico: "✨", t: "Le sapin des Galeries Lafayette", d: "Le grand sapin sous la coupole, puis la terrasse pour voir Paris d'en haut." },
-      { id: "marche", ico: "🥨", t: "Un marché de Noël", d: "Chalets, bretzels, guirlandes. Le vin chaud attendra l'étape suivante." }
-    ],
-    etapes: [
-      { h: "17:45", titre: "Récupération chez toi", lieu: "Scooter Xmax 125 · casque passager fourni", note: "Le pilote est déjà garé. Il connaît l'itinéraire." },
-      { h: "18:00", titre: { lumieres: "Tour des illuminations", sapin: "Sapin des Galeries Lafayette", marche: "Marché de Noël" },
-        lieu: { lumieres: "Concorde → Champs-Élysées → Trocadéro", sapin: "Galeries Lafayette Haussmann, 9e", marche: "Lieu repéré à l'avance" },
-        note: "Durée prévue : 1 h. Pas une minute d'errance." },
-      { h: "19:05", titre: "La revanche du vin chaud", lieu: "Bar repéré, testé et validé", note: "Nom révélé sur place. Le lieu a été inspecté en amont." },
-      { h: "20:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Évaluation du programme à faire oralement sur le trajet." }
-    ]
+    titre: "Tennis ou marché de Noël", question: "Ton activité de <em>18h</em>", intro: "Deux options, toutes repérées à l'avance.",
+    programmes: {
+      tennis: [RECUP("17:45"), TENNIS("18:00"), VINCHAUD("19:10"), { h: "20:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Évaluation du programme à faire oralement sur le trajet." }],
+      marche: [RECUP("17:45"), MARCHE("18:00"), VINCHAUD("19:05"), { h: "20:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Évaluation du programme à faire oralement sur le trajet." }]
+    }
   },
   sam: {
     tableau: "SAM 05", long: "Samedi 5 décembre", date: "2026-12-05", plage: "14:00–17:00",
-    titre: "Tennis ou squash", sous: "Le perdant paie le chocolat chaud",
-    question: "Samedi : quel <em>sport</em> ?",
-    intro: "Le court est réservé dès que tu choisis. Le perdant paie la suite.",
-    options: [
-      { id: "tennis", ico: "🎾", t: "Tennis", d: "Grand terrain, longs échanges, excuses faciles en cas de défaite." },
-      { id: "squash", ico: "🟢", t: "Squash", d: "Petite salle, rythme intense, aucune excuse possible." }
-    ],
-    etapes: [
-      { h: "13:40", titre: "Récupération chez toi", lieu: "Scooter Xmax 125 · raquettes à bord", note: "Tenue de sport conseillée." },
-      { h: "14:00", titre: { tennis: "Match de tennis", squash: "Match de squash" }, lieu: { tennis: "Court couvert réservé", squash: "Court de squash réservé" }, note: "1 h 30 de jeu. Le score sera noté au procès-verbal." },
-      { h: "15:45", titre: "Chocolat chaud de récupération", lieu: "Salon de thé sélectionné", note: "Pas un verre : une boisson chaude, comme convenu." },
-      { h: "17:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Ce soir, il y a un anniversaire. Mais c'est un autre dossier." }
-    ]
+    titre: "Tennis ou marché de Noël", question: "Ton activité de <em>14h</em>", intro: "Deux options, toutes repérées à l'avance.",
+    programmes: {
+      tennis: [RECUP("13:40"), TENNIS("14:00"), { h: "15:15", titre: "Chocolat chaud de récupération", lieu: "Salon de thé sélectionné", note: "Pas un verre : une boisson chaude, comme convenu." }, { h: "17:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Ce soir, il y a un anniversaire. Mais c'est un autre dossier." }],
+      marche: [RECUP("13:40"), MARCHE("14:00"), VINCHAUD("15:30"), { h: "17:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Ce soir, il y a un anniversaire. Mais c'est un autre dossier." }]
+    }
   },
   dim: {
     tableau: "DIM 06", long: "Dimanche 6 décembre", date: "2026-12-06", plage: "11:00–13:00",
-    titre: "Tennis ou squash", sous: "Suivi d'un brunch express",
-    question: "Dimanche : quel <em>sport</em> ?",
-    intro: "Le court est réservé dès que tu choisis. Le perdant paie le brunch.",
-    options: [
-      { id: "tennis", ico: "🎾", t: "Tennis", d: "Grand terrain, longs échanges, excuses faciles en cas de défaite." },
-      { id: "squash", ico: "🟢", t: "Squash", d: "Petite salle, rythme intense, aucune excuse possible." }
-    ],
-    etapes: [
-      { h: "10:40", titre: "Récupération chez toi", lieu: "Scooter Xmax 125 · raquettes à bord", note: "Le café est prévu après. Le réveil, avant." },
-      { h: "11:00", titre: { tennis: "Match de tennis", squash: "Match de squash" }, lieu: { tennis: "Court réservé", squash: "Court de squash réservé" }, note: "1 h de jeu. Le score sera noté au procès-verbal." },
-      { h: "12:10", titre: "Brunch express", lieu: "Adresse sélectionnée à proximité", note: "Le perdant paie. Le gagnant reste humble, dans la mesure du possible." },
-      { h: "13:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }
-    ]
+    titre: "Tennis ou marché de Noël", question: "Ton activité de <em>11h</em>", intro: "Deux options, toutes repérées à l'avance.",
+    programmes: {
+      tennis: [RECUP("10:40"), TENNIS("11:00"), { h: "12:10", titre: "Brunch express", lieu: "Adresse sélectionnée à proximité", note: "Le perdant paie. Le gagnant reste humble, dans la mesure du possible." }, { h: "13:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }],
+      marche: [RECUP("10:40"), MARCHE("11:00"), { h: "12:10", titre: "Brunch express", lieu: "Adresse sélectionnée à proximité", note: "Le café est prévu. Le réveil, avant." }, { h: "13:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }]
+    }
   },
   lun: {
-    tableau: "LUN 07", long: "Lundi 7 décembre", date: "2026-12-07", plage: "19:00–22:30",
-    titre: "Tennis + dîner", sous: "La soirée complète",
-    question: "Après le tennis : quel <em>dîner</em> ?",
-    intro: "Trois cuisines, trois projets de voyage. Le court est déjà réservé.",
-    options: [
-      { id: "savoyard", ico: "🎿", t: "Savoyard", d: "Raclette ou fondue. Entraînement officiel pour le séjour au ski.", resume: "Tennis + dîner savoyard" },
-      { id: "corse", ico: "🏝️", t: "Corse", d: "Charcuterie et fromages. Repérage pour les vacances en Corse.", resume: "Tennis + dîner corse" },
-      { id: "nicois", ico: "☀️", t: "Niçois", d: "Socca et pissaladière. Révision avant Nice.", resume: "Tennis + dîner niçois" }
-    ],
-    etapes: [
-      { h: "18:40", titre: "Récupération chez toi", lieu: "Scooter Xmax 125 · raquettes à bord", note: "" },
-      { h: "19:00", titre: "Match de tennis", lieu: "Court couvert et éclairé", note: "1 h 30. Le score sera noté au procès-verbal." },
-      { h: "20:45", titre: { savoyard: "Dîner savoyard", corse: "Dîner corse", nicois: "Dîner niçois" }, lieu: "Table réservée",
-        note: { savoyard: "Séance de préparation au ski. Obligatoire.", corse: "Réunion préparatoire des vacances en Corse.", nicois: "Réunion préparatoire pour Nice." } },
-      { h: "22:30", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }
-    ]
+    tableau: "LUN 07", long: "Lundi 7 décembre", date: "2026-12-07", plage: "19:00–22:00",
+    titre: "Tennis ou marché de Noël", question: "Ton activité de <em>19h</em>", intro: "Deux options, toutes repérées à l'avance. Le dîner suit.",
+    programmes: {
+      tennis: [RECUP("18:40"), TENNIS("19:00"), { h: "20:15", titre: "Dîner", lieu: "Table réservée", note: "Le perdant du match choisit le dessert. C'est le minimum." }, { h: "22:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }],
+      marche: [RECUP("18:40"), MARCHE("19:00"), { h: "20:15", titre: "Dîner", lieu: "Table réservée", note: "Au chaud, après le froid." }, { h: "22:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }]
+    }
   }
 };
+const TOLERANCE = 5; // minutes de retard tolérées avant sanction
 /* =========================== FIN DES TEXTES =========================== */
 
 const W3F_KEY = "891a4803-9d12-4b21-8b51-e94873bcd39b";
-const CLE = "programme-rdv3";
+const CLE = "programme-rdv3b";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const stage = $("#stage");
@@ -184,7 +182,7 @@ const vib = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) 
 const hm = d => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 
 /* ---------- État (gardé sur le téléphone) ---------- */
-const neuf = () => ({ debut: Date.now(), jour: null, choix: null, resume: "", autres: [], sig: null, signe: false, faits: [], journal: {} });
+const neuf = () => ({ debut: Date.now(), jour: null, choix: null, resume: "", sig: null, signe: false, faits: [], journal: {} });
 let S;
 try { S = JSON.parse(localStorage.getItem(CLE)) || neuf(); } catch (e) { S = neuf(); }
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} };
@@ -194,9 +192,9 @@ function note(titre, txt) {
   garder();
 }
 const depuis = t => { const s = Math.round((Date.now() - t) / 1000); return (s >= 60 ? Math.floor(s / 60) + " min " : "") + (s % 60) + " s"; };
-const pick = v => (v && typeof v === "object") ? v[S.choix] : v;
-const etapes = () => JOURS[S.jour].etapes.map(e => ({ h: e.h, titre: pick(e.titre), lieu: pick(e.lieu), note: pick(e.note) }));
+const etapes = () => JOURS[S.jour].programmes[S.choix];
 const quand = h => { const [y, m, d] = JOURS[S.jour].date.split("-"); return new Date(+y, m - 1, +d, +h.slice(0, 2), +h.slice(3)); };
+const limite = k => { const p = etapes(); return (p[k + 1] || p[k]).h; };
 
 /* ---------- Horloge ---------- */
 const tickClock = () => { $("#clock").textContent = new Date().toLocaleTimeString("fr-FR"); };
@@ -204,12 +202,13 @@ tickClock(); setInterval(tickClock, 1000);
 
 /* ---------- Changement d'écran ---------- */
 let timers = [];
-function ecran(niveau, html, init) {
+function ecran(niveau, html, init, retour) {
   timers.forEach(clearInterval); timers = [];
   $("#flow").style.width = Math.min(100, niveau / 8 * 100) + "%";
   CIEL.cam = niveau;
   const pose = () => {
-    stage.innerHTML = `<section class="screen">${html}</section>`;
+    stage.innerHTML = `<section class="screen">${retour ? `<button class="back" id="retour">${T.retour}</button>` : ""}${html}</section>`;
+    if (retour) $("#retour").onclick = () => { vib(8); retour(); };
     init && init(stage.firstElementChild);
   };
   const vieux = stage.firstElementChild;
@@ -235,6 +234,7 @@ function palettes(el, txt, delai = 0) {
 /* ============ 0. Enveloppe ============ */
 function enveloppe() {
   const E = T.enveloppe;
+  CIEL.scooterVite();
   ecran(0, `
     <div class="envstage">
       <div class="envtitle"><small>${E.surtitre}</small><h1>${E.titre}</h1></div>
@@ -246,7 +246,7 @@ function enveloppe() {
         <button class="seal" id="seal" aria-label="Ouvrir l'enveloppe">${E.sceau}</button>
       </div>
       <div class="envhint">${E.aide}</div>
-    </div>`, s => {
+    </div>`, () => {
     $("#seal").onclick = () => {
       $("#env").classList.add("open"); vib([20, 40, 20]); CIEL.scintille(4000);
       const r = $("#seal").getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 60);
@@ -274,7 +274,7 @@ function lettre() {
     </div>
     <div class="actions"><button class="btn" id="ok">${L.bouton}</button></div>`, () => {
     $("#ok").onclick = () => { vib(15); note("Lettre", "Lue en " + depuis(S.debut)); depart(); };
-  });
+  }, enveloppe);
 }
 
 /* ============ 2. Panneau des départs ============ */
@@ -288,13 +288,14 @@ function depart() {
         <div id="rows"></div>
       </div>
     </div>
-    <div class="actions"><button class="btn" id="ok" disabled>${D.bouton}</button></div>`, s => {
+    <div class="actions"><button class="btn" id="ok" ${S.jour ? "" : "disabled"}>${D.bouton}</button></div>`, s => {
     Object.entries(JOURS).forEach(([k, j], i) => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "row";
-      b.innerHTML = `<span class="d"><span class="tiles"></span><small>${j.plage}</small></span><span class="w"><b>${j.titre}</b><small>${j.sous}</small></span><span class="s">${D.libre}</span>`;
+      b.type = "button"; b.className = "row" + (S.jour === k ? " sel" : "");
+      b.innerHTML = `<span class="d"><span class="tiles"></span><small>${j.plage}</small></span><span class="w"><b>${j.titre}</b><small>${j.long}</small></span><span class="s">${S.jour === k ? D.choisi : D.libre}</span>`;
       b.onclick = () => {
         $$(".row", s).forEach(r => { r.classList.toggle("sel", r === b); $(".s", r).textContent = r === b ? D.choisi : D.libre; });
+        if (S.jour !== k) S.choix = null;
         S.jour = k; essais.push(j.long); $("#ok").disabled = false; vib(12);
         palettes($(".tiles", b), j.tableau);
       };
@@ -306,7 +307,7 @@ function depart() {
       note("Créneau", j.long + " (" + j.plage + ")" + (essais.length > 1 ? " · a hésité : " + essais.join(" → ") : ""));
       choix();
     };
-  });
+  }, lettre);
 }
 
 /* ============ 3. Choix de l'activité ============ */
@@ -317,24 +318,23 @@ function choix() {
       ${entete(T.choix.surtitre + " · " + j.long, j.question, j.intro)}
       <div style="display:flex;flex-direction:column;gap:10px" id="opts"></div>
     </div>
-    <div class="actions"><button class="btn" id="ok" disabled>${T.choix.bouton}</button><button class="link" id="back">${T.choix.retour}</button></div>`, s => {
-    j.options.forEach((o, i) => {
+    <div class="actions"><button class="btn" id="ok" ${S.choix ? "" : "disabled"}>${T.choix.bouton}</button></div>`, s => {
+    Object.entries(ACTIVITES).forEach(([id, o], i) => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "opt"; b.style.animation = `stopin .6s ${.15 + i * .1}s both`;
+      b.type = "button"; b.className = "opt" + (S.choix === id ? " sel" : ""); b.style.animation = `stopin .6s ${.15 + i * .1}s both`;
       b.innerHTML = `<span class="med">${o.ico}</span><span><b>${o.t}</b><span class="t">${o.d}</span></span>`;
       b.onclick = () => {
         $$(".opt", s).forEach(x => x.classList.toggle("sel", x === b));
-        S.choix = o.id; S.resume = o.resume || o.t; essais.push(o.t); $("#ok").disabled = false; vib(12);
+        S.choix = id; S.resume = o.t; essais.push(o.t); $("#ok").disabled = false; vib(12);
       };
       $("#opts").appendChild(b);
     });
-    $("#back").onclick = () => { note("Retour", "A voulu changer de jour (était sur " + j.long + ")"); depart(); };
     $("#ok").onclick = () => { note("Activité", S.resume + (essais.length > 1 ? " · a hésité : " + essais.join(" → ") : "")); programme(); };
-  });
+  }, depart);
 }
 
 /* ============ 4. Feuille de route ============ */
-function programme() {
+function programme(depuisFin) {
   const j = JOURS[S.jour], p = etapes(), P = T.programme;
   ecran(4, `
     <div class="body">
@@ -347,9 +347,9 @@ function programme() {
         ${p.map((x, i) => `<div class="stop" style="animation-delay:${.3 + i * .25}s"><time>${x.h}</time><div><b>${x.titre}</b><div class="l">${x.lieu}</div>${x.note ? `<div class="n">${x.note}</div>` : ""}</div></div>`).join("")}
       </div>
     </div>
-    <div class="actions"><button class="btn" id="ok">${P.bouton}</button></div>`, () => {
-    $("#ok").onclick = () => { vib(12); note("Programme", "Feuille de route consultée"); reglement(); };
-  });
+    <div class="actions">${depuisFin ? "" : `<button class="btn" id="ok">${P.bouton}</button>`}</div>`, () => {
+    if (!depuisFin) $("#ok").onclick = () => { vib(12); note("Programme", "Feuille de route consultée"); reglement(); };
+  }, depuisFin ? mission : choix);
 }
 
 /* ============ 5. Règlement (cartes) ============ */
@@ -364,24 +364,27 @@ function reglement() {
     </div>
     <div class="actions"><button class="btn" id="ok">${R.bouton}</button></div>`, s => {
     const cartes = $$(".art", s), dots = $$(".dots i", s);
-    const ranger = () => cartes.forEach((c, k) => { c.classList.toggle("b1", k === i + 1); c.classList.toggle("b2", k === i + 2); if (k > i + 2) c.style.opacity = 0; else if (k > i) c.style.opacity = ""; });
+    const ranger = () => cartes.forEach((c, k) => { c.classList.toggle("b1", k === i + 1); c.classList.toggle("b2", k === i + 2); c.style.opacity = k > i + 2 ? 0 : ""; });
     ranger();
     let occupe = false;
     $("#ok").onclick = () => {
-      if (i >= A.length) { note("Règlement", "Les " + A.length + " articles ont été paraphés"); return signature(); }
-      if (occupe) return; occupe = true;
+      if (occupe || i >= A.length) return; occupe = true;
       $(".par i", cartes[i]).classList.add("w"); dots[i].classList.add("on"); vib(15);
       setTimeout(() => {
         cartes[i].classList.add("gone"); i++; ranger(); occupe = false;
-        if (i >= A.length) { $("#ok").textContent = R.boutonFin; CIEL.scintille(2500); }
+        if (i >= A.length) {
+          $("#ok").disabled = true; CIEL.scintille(2500);
+          note("Règlement", "Les " + A.length + " règles ont été paraphées");
+          setTimeout(signature, 700);
+        }
       }, 650);
     };
-  });
+  }, programme);
 }
 
 /* ============ 6. Signature ============ */
 function signature() {
-  const G = T.signature, autres = Object.entries(JOURS).filter(([k]) => k !== S.jour);
+  const G = T.signature;
   ecran(6, `
     <div class="body">
       ${entete(G.surtitre, G.titre, "")}
@@ -390,12 +393,8 @@ function signature() {
         <canvas id="sig"></canvas>
         <div class="base">✕ ${G.ligne}</div>
       </div>
-      <div class="panel extra"><b>${G.autres}</b>
-        <div class="chips">${autres.map(([k, j]) => `<button type="button" data-k="${k}">${j.tableau} · ${j.plage.slice(0, 5)}</button>`).join("")}</div>
-      </div>
     </div>
-    <div class="actions"><p class="hint" id="w"></p><button class="btn" id="ok">${G.bouton}</button></div>`, s => {
-    $$(".chips button", s).forEach(b => b.onclick = () => { b.classList.toggle("sel"); vib(8); });
+    <div class="actions"><p class="hint" id="w"></p><button class="btn" id="ok">${G.bouton}</button></div>`, () => {
     const cv = $("#sig"), x = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 3);
     const r = cv.getBoundingClientRect(); cv.width = r.width * dpr; cv.height = r.height * dpr; x.scale(dpr, dpr);
     x.lineCap = x.lineJoin = "round"; x.strokeStyle = "#1f3bb3";
@@ -412,46 +411,74 @@ function signature() {
     $("#clr").onclick = () => { x.clearRect(0, 0, cv.width, cv.height); trace = 0; };
     $("#ok").onclick = () => {
       if (trace < 10) { $("#w").textContent = G.manque; $("#w").className = "hint warn"; const b = $("#ok"); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); vib(60); return; }
-      S.sig = cv.toDataURL("image/png"); S.signe = true;
-      S.autres = $$(".chips button.sel", s).map(b => JOURS[b.dataset.k].long);
-      note("Signature", "Signé" + (S.autres.length ? " · aussi dispo : " + S.autres.join(", ") : " · aucun autre créneau coché"));
+      S.sig = cv.toDataURL("image/png"); S.signe = true; S.faits = [];
+      note("Signature", "Programme signé");
       FX.pluie(); CIEL.scintille(6000); vib([30, 50, 30]);
-      envoyer("📋 Klara a signé le programme : " + JOURS[S.jour].long);
+      envoyer("📋 Klara a signé le programme : " + JOURS[S.jour].long + " · " + S.resume);
       billet();
     };
-  });
+  }, reglement);
 }
 
 /* ============ 7. Billet ============ */
+const scooterSVG = B => `
+<svg viewBox="0 0 320 150" class="seatmap" aria-label="Plan du scooter : ta place est la place passagère">
+  <defs>
+    <linearGradient id="nardo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4c8cd"/><stop offset="1" stop-color="#6d7279"/></linearGradient>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a8"/><stop offset="1" stop-color="#c99a4a"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <radialGradient id="phare"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="160" cy="138" rx="132" ry="6" fill="#000" opacity=".5"/>
+  <circle cx="290" cy="70" r="34" fill="url(#phare)"/>
+  <circle cx="74" cy="114" r="23" fill="#0b0c10" stroke="#3a3f4a" stroke-width="5"/><circle cx="74" cy="114" r="9" fill="#9aa0a8"/>
+  <circle cx="252" cy="114" r="23" fill="#0b0c10" stroke="#3a3f4a" stroke-width="5"/><circle cx="252" cy="114" r="9" fill="#9aa0a8"/>
+  <path d="M28 104 C28 82 46 72 70 72 L170 78 L196 92 L206 102 L120 108 Q80 112 28 104 Z" fill="url(#nardo)"/>
+  <path d="M120 98 L214 98 L214 108 L120 108 Z" fill="#2a2d36"/>
+  <path d="M196 96 L214 46 L232 40 L244 66 L272 98 L262 110 L222 110 Z" fill="url(#nardo)"/>
+  <path d="M222 44 L232 12 L246 14 L238 44 Z" fill="#9fb6c8" opacity=".45"/>
+  <path d="M206 40 L222 38" stroke="#1d1f26" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="250" cy="62" r="5" fill="#ffe9b0"/>
+  <rect x="24" y="86" width="7" height="6" rx="1" fill="#ff3b30"/>
+  <path d="M40 92 L180 94" stroke="#ffffff" stroke-opacity=".25" stroke-width="1.5"/>
+  <rect x="134" y="66" width="52" height="12" rx="6" fill="#2b2e38" stroke="#5a606c" stroke-width="1.5"/>
+  <text x="160" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#8f96a3" letter-spacing="1">${B.siegePilote}</text>
+  <rect x="78" y="58" width="54" height="14" rx="7" fill="url(#or)" filter="url(#glow)"/>
+  <rect x="62" y="18" width="86" height="20" rx="10" fill="url(#or)"/>
+  <text x="105" y="32" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#2a1c06" letter-spacing="1">${B.siegePassagere}</text>
+  <path d="M105 38 L105 52" stroke="#e9c77b" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="36" y="58" font-family="Caveat" font-size="20" font-weight="700" fill="#f7e3a8" transform="rotate(-8 36 58)">${B.taPlace}</text>
+</svg>`;
+
 function billet() {
   const B = T.billet, j = JOURS[S.jour], p = etapes();
-  const barres = Array.from({ length: 34 }, () => `<i style="width:${1 + Math.random() * 3 | 0}px"></i>`).join("");
+  const barres = Array.from({ length: 30 }, () => `<i style="width:${1 + Math.random() * 3 | 0}px"></i>`).join("");
   ecran(7, `
     <div class="body">
       <div class="pass">
         <div class="ph"><b>${B.entete}</b><span>${B.code}</span></div>
         <div class="route2"><div>${B.passagere}<small>${B.passagereRole}</small></div><span class="mid"></span><div class="r">${B.pilote}<small>${B.piloteRole}</small></div></div>
+        ${scooterSVG(B)}
         <div class="day">${j.long}</div>
         <div class="grid">
           <div><small>Récupération</small>${p[0].h} chez toi</div>
           <div><small>Fin de mission</small>${p[p.length - 1].h}</div>
           <div><small>Programme</small>${S.resume}</div>
-          <div><small>Transport</small>Scooter Xmax 125</div>
+          <div><small>Siège</small>1B · Passagère</div>
         </div>
-        <div class="stamp">${B.tampon}</div>
         <div class="perf"></div>
         <div class="foot">${S.sig ? `<img src="${S.sig}" alt="Signature">` : ""}<div class="bar">${barres}</div></div>
+        <div class="stamp">${B.tampon}</div>
       </div>
       <div><div class="cdl">${B.compte}</div><div class="cd" id="cd"></div></div>
     </div>
     <div class="actions">
       <button class="btn" id="suivi">${B.boutonSuivi}</button>
-      <button class="btn ghost" id="cal">${B.boutonAgenda}</button>
-      <button class="link" id="mod">${B.modifier}</button>
+      <div style="display:flex;justify-content:space-between"><button class="link" id="cal">${B.boutonAgenda}</button><button class="link" id="mod">${B.modifier}</button></div>
     </div>`, () => {
     const cible = quand(p[0].h);
     const tick = () => {
-      let s = Math.max(0, Math.round((cible - Date.now()) / 1000));
+      const s = Math.max(0, Math.round((cible - Date.now()) / 1000));
       const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
       $("#cd").innerHTML = v.map((n, i) => `<div><b>${String(n).padStart(2, "0")}</b><small>${["jours", "heures", "min", "sec"][i]}</small></div>`).join("");
     };
@@ -475,20 +502,17 @@ function agenda() {
 }
 
 /* ============ 8. Suivi du jour J ============ */
-function statut(h) {
-  const t = quand(h), diff = Math.round((Date.now() - t) / 60000), U = T.suivi;
-  if (diff < -1) {
-    const m = -diff;
-    if (m > 12 * 60) return { c: "wait", txt: fill(U.prevu, { jour: JOURS[S.jour].long.split(" ").slice(0, 2).join(" ") }), diff };
-    return { c: "soon", txt: fill(U.dans, { m: m >= 60 ? Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") : m + " min" }), diff };
-  }
-  if (diff <= 5) return { c: "ok", txt: U.alheure, diff };
+function statut(k) {
+  const U = T.suivi, lim = limite(k), diff = Math.round((Date.now() - quand(lim)) / 60000);
+  if (diff < -12 * 60) return { c: "wait", txt: fill(U.prevu, { jour: JOURS[S.jour].long.split(" ").slice(0, 2).join(" ") }), diff };
+  if (diff < 0) { const m = -diff; return { c: "soon", txt: fill(U.reste, { m: m >= 60 ? Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") : m + " min" }), diff }; }
+  if (diff <= TOLERANCE) return { c: "ok", txt: U.limite, diff };
   return { c: "late", txt: fill(U.retard, { m: diff }), diff };
 }
 function suivi() {
   const U = T.suivi, p = etapes(), n = S.faits.length, total = p.length;
   if (n >= total) return mission();
-  const e = p[n], st = statut(e.h), pc = Math.round(n / total * 100), C = 2 * Math.PI * 52;
+  const e = p[n], st = statut(n), pc = Math.round(n / total * 100), C = 2 * Math.PI * 52;
   ecran(8, `
     <div class="body">
       <div class="track">
@@ -499,10 +523,11 @@ function suivi() {
       </div>
       <div class="panel now">
         <div class="k"><span class="kicker" style="flex:1">En cours</span><span class="badge ${st.c}" id="badge">${st.txt}</span></div>
-        <time>${e.h}</time><b>${e.titre}</b><div class="l">${e.lieu}</div>${e.note ? `<div class="n">${e.note}</div>` : ""}
+        <time>${e.h}</time><b>${e.titre}</b><div class="l">${e.lieu}</div>
+        <div class="lim">${fill(U.avant, { h: limite(n) })}</div>
       </div>
       <div class="panel list">
-        ${p.map((x, k) => { const f = S.faits[k]; return `<div class="li ${f ? "done" : k === n ? "cur" : ""}"><span class="c">${f ? "✓" : ""}</span><time>${x.h}</time><span>${x.titre}</span>${f ? `<em class="${f.ecart > 5 ? "late" : ""}">${f.h}${f.ecart > 0 ? " +" + f.ecart : ""}</em>` : "<em></em>"}</div>`; }).join("")}
+        ${p.map((x, k) => { const f = S.faits[k]; return `<div class="li ${f ? "done" : k === n ? "cur" : ""}"><span class="c">${f ? (f.sanction ? "!" : "✓") : ""}</span><time>${x.h}</time><span>${x.titre}</span>${f ? `<em class="${f.ecart > TOLERANCE ? "late" : ""}">${f.h}</em>` : "<em></em>"}</div>`; }).join("")}
       </div>
     </div>
     <div class="actions">
@@ -510,11 +535,13 @@ function suivi() {
       <div style="display:flex;justify-content:space-between">${n ? `<button class="link" id="undo">${U.annuler}</button>` : "<span></span>"}<button class="link" id="back">${U.retour}</button></div>
     </div>`, () => {
     requestAnimationFrame(() => setTimeout(() => { $("#fg").style.strokeDashoffset = C * (1 - pc / 100); compteur($("#pc"), Math.max(0, pc - 25), pc); }, 60));
-    timers.push(setInterval(() => { const s2 = statut(e.h); $("#badge").className = "badge " + s2.c; $("#badge").textContent = s2.txt; }, 20000));
+    timers.push(setInterval(() => { const s2 = statut(n); $("#badge").className = "badge " + s2.c; $("#badge").textContent = s2.txt; }, 15000));
     $("#ok").onclick = () => {
-      const s2 = statut(e.h), ecart = Math.max(0, s2.diff);
-      S.faits.push({ h: hm(new Date()), ecart }); garder();
-      note("Jour J · " + e.titre, "cochée à " + hm(new Date()) + (ecart > 0 ? " (+" + ecart + " min)" : " (à l'heure)"));
+      const ecart = Math.max(0, statut(n).diff);
+      const f = { h: hm(new Date()), ecart };
+      S.faits.push(f); garder();
+      note("Jour J · " + e.titre, "validée à " + f.h + (ecart > TOLERANCE ? " (" + ecart + " min de retard)" : " (dans les temps)"));
+      if (ecart > TOLERANCE) { vib([80, 60, 80]); return tribunal(ecart, e.titre, f); }
       const r = $("#ok").getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top, 70); vib([20, 30, 20]);
       suivi();
     };
@@ -526,24 +553,98 @@ function compteur(el, a, b) {
   const t0 = performance.now();
   (function f(t) { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(a + (b - a) * (1 - Math.pow(1 - k, 3))) + "%"; if (k < 1) requestAnimationFrame(f); })(t0);
 }
+
+/* ============ Le tribunal du hasard (sanction) ============ */
+function tribunal(retard, etape, fait) {
+  const X = T.sanction;
+  const ov = document.createElement("div");
+  ov.className = "trib";
+  ov.innerHTML = `
+    <div class="trib-h"><div class="kicker">${X.surtitre}</div><h2 class="title">${fill(X.titre, { m: retard })}</h2><p class="lead" style="display:block">${X.texte}</p></div>
+    <div class="zone" id="zone"><div class="zhint" id="zh">👆 👆<br>${X.attente}</div></div>
+    <div class="trib-b" id="tb"><button class="link" id="solo">${X.solo}</button></div>`;
+  document.body.appendChild(ov);
+  requestAnimationFrame(() => ov.classList.add("on"));
+  const zone = $("#zone", ov), zh = $("#zh", ov), tb = $("#tb", ov);
+  const pts = new Map(); let timer = null, fini = false;
+  const place = (p, e) => { const r = zone.getBoundingClientRect(); p.el.style.left = (e.clientX - r.left) + "px"; p.el.style.top = (e.clientY - r.top) + "px"; };
+  const arm = () => {
+    clearTimeout(timer);
+    const ok = pts.size >= 2;
+    zone.classList.toggle("arming", ok);
+    zh.style.opacity = pts.size ? 0 : 1;
+    if (ok) { vib(10); timer = setTimeout(choisir, 2600); }
+  };
+  zone.onpointerdown = e => {
+    if (fini) return; e.preventDefault();
+    const el = document.createElement("i"); el.className = "finger"; zone.appendChild(el);
+    const p = { el }; pts.set(e.pointerId, p); place(p, e); arm();
+  };
+  zone.onpointermove = e => { const p = pts.get(e.pointerId); if (p && !fini) place(p, e); };
+  zone.onpointerup = zone.onpointercancel = zone.onpointerleave = e => {
+    if (fini) return; const p = pts.get(e.pointerId); if (!p) return;
+    p.el.remove(); pts.delete(e.pointerId); arm();
+  };
+  function choisir() {
+    fini = true; zone.classList.remove("arming");
+    const arr = [...pts.values()], perdu = arr[Math.random() * arr.length | 0];
+    arr.forEach(p => p.el.classList.add(p === perdu ? "lose" : "safe"));
+    perdu.el.dataset.t = X.perdant;
+    vib([100, 50, 200]); CIEL.flash();
+    setTimeout(() => {
+      tb.innerHTML = `<p class="qui">${X.qui}</p><div class="duo">${X.noms.map(nm => `<button class="btn ghost" data-n="${nm}">${nm}</button>`).join("")}</div>`;
+      $$("[data-n]", tb).forEach(b => b.onclick = () => roue(b.dataset.n));
+    }, 1300);
+  }
+  $("#solo", ov).onclick = () => {
+    fini = true; clearTimeout(timer);
+    zone.innerHTML = `<div class="reel"><small>${X.tirage}</small><b id="nm">…</b></div>`;
+    tb.innerHTML = "";
+    defile($("#nm", ov), X.noms, 2200, nm => { vib([100, 50, 200]); CIEL.flash(); setTimeout(() => roue(nm), 900); });
+  };
+  function roue(perdant) {
+    zone.innerHTML = `<div class="reel big"><small>${X.roue} · ${perdant}</small><b id="sc">…</b></div>`;
+    tb.innerHTML = "";
+    defile($("#sc", ov), X.liste, 3200, s => {
+      vib([60, 40, 60]); FX.burst(innerWidth / 2, innerHeight / 2, 50);
+      fait.sanction = s; fait.perdant = perdant; garder();
+      note("Sanction", perdant + " · " + s + " (retard de " + retard + " min à « " + etape + " »)");
+      tb.innerHTML = `<button class="btn" id="acc">${X.accepter}</button>`;
+      $("#acc", ov).onclick = () => { ov.classList.remove("on"); setTimeout(() => ov.remove(), 350); suivi(); };
+    });
+  }
+}
+function defile(el, items, duree, fin) {
+  const t0 = performance.now(); let last = -1, delai = 40;
+  const choisi = items[Math.random() * items.length | 0];
+  (function step() {
+    const k = (performance.now() - t0) / duree;
+    if (k >= 1) { el.textContent = choisi; el.classList.add("pop"); return fin(choisi); }
+    let i; do { i = Math.random() * items.length | 0; } while (items.length > 1 && i === last);
+    last = i; el.textContent = items[i]; el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); vib(5);
+    delai = 40 + Math.pow(k, 2.2) * 380;
+    setTimeout(step, delai);
+  })();
+}
+
 function mission() {
-  const U = T.suivi, p = etapes(), ok = S.faits.filter(f => f.ecart <= 5).length;
-  const retard = S.faits.reduce((a, f) => a + f.ecart, 0);
-  const pire = S.faits.findIndex(f => f.ecart > 5);
+  const U = T.suivi, p = etapes(), ok = S.faits.filter(f => f.ecart <= TOLERANCE).length;
+  const sanctions = S.faits.map((f, k) => f.sanction ? { ...f, etape: p[k].titre } : null).filter(Boolean);
   ecran(8, `
     <div class="body fin">
       <div class="trophy">🏆</div>
       <div><div class="kicker" style="justify-content:center">${JOURS[S.jour].long} · 100%</div><h2 class="title">${U.finTitre}</h2></div>
       <div class="panel">
-        <div class="score"><div><b>${ok} / ${p.length}</b><small>${U.finAlheure}</small></div><div><b>${retard}</b><small>${U.finRetard}</small></div></div>
-        <p class="verdict">${pire < 0 ? U.finParfait : fill(U.finAvecRetard, { etape: p[pire].titre })}</p>
+        <div class="score"><div><b>${ok} / ${p.length}</b><small>${U.finAlheure}</small></div><div><b>${sanctions.length}</b><small>${U.finSanctions}</small></div></div>
+        <p class="verdict">${sanctions.length ? U.finAvecRetard : U.finParfait}</p>
+        ${sanctions.map(s => `<p class="sanc"><b>${s.perdant}</b> · ${s.sanction}<small>${s.etape}, ${s.ecart} min de retard</small></p>`).join("")}
       </div>
     </div>
     <div class="actions"><button class="btn ghost" id="back">${U.finBouton}</button><button class="link" id="undo">${U.annuler}</button></div>`, () => {
     FX.pluie(); CIEL.scintille(8000);
-    $("#back").onclick = programme;
+    $("#back").onclick = () => programme(true);
     $("#undo").onclick = () => { S.faits.pop(); garder(); suivi(); };
-    if (!S.finEnvoye) { S.finEnvoye = true; garder(); envoyer("🏁 Mission accomplie : " + JOURS[S.jour].long); }
+    if (!S.finEnvoye) { S.finEnvoye = true; garder(); envoyer("🏁 Mission accomplie : " + JOURS[S.jour].long + (sanctions.length ? " · " + sanctions.length + " sanction(s)" : "")); }
   });
 }
 
@@ -555,7 +656,7 @@ function envoyer(sujet) {
   const p = etapes(), j = JOURS[S.jour];
   const corps = {
     access_key: W3F_KEY, subject: sujet, from_name: "Programme officiel",
-    "RÉSUMÉ": `${j.long} · ${S.resume}\n` + p.map((x, k) => x.h + "  " + x.titre + " — " + x.lieu + (S.faits[k] ? "  ✓ " + S.faits[k].h : "")).join("\n") + (S.autres.length ? `\nAussi dispo : ${S.autres.join(", ")}` : ""),
+    "RÉSUMÉ": `${j.long} · ${S.resume}\n` + p.map((x, k) => { const f = S.faits[k]; return x.h + "  " + x.titre + " — " + x.lieu + (f ? "  ✓ " + f.h + (f.sanction ? "  ⚠ " + f.perdant + " : " + f.sanction : "") : ""); }).join("\n"),
     "Ton lien de suivi (pour ton téléphone)": location.origin + location.pathname + "?suivi=" + S.jour + "-" + S.choix,
     ...S.journal, "Durée du parcours": depuis(S.debut)
   };
@@ -570,8 +671,8 @@ function envoyer(sujet) {
    ===================================================================== */
 const CIEL = (() => {
   const c = $("#sky"), x = c.getContext("2d");
-  let W, H, dpr, hz, etoiles, loin, imm, flocons, lampes, cam = 0, scint = 0, scoot = -300, sparks = [];
-  const api = { cam: 0, scintille(ms) { scint = Math.max(scint, performance.now() + ms); } };
+  let W, H, dpr, hz, etoiles, loin, imm, flocons, lampes, cam = 0, scint = 0, scoot = -260, sparks = [], flashT = 0;
+  const api = { cam: 0, scintille(ms) { scint = Math.max(scint, performance.now() + ms); }, scooterVite() { scoot = -200; }, place(v) { scoot = v; }, flash() { flashT = performance.now() + 500; } };
   const R = (a, b) => a + Math.random() * (b - a);
   function init() {
     dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; hz = H * .8;
@@ -665,6 +766,9 @@ const CIEL = (() => {
     x.fillStyle = "#f2ede4"; x.beginPath(); x.arc(-14, -47, 7.5, 0, 7); x.fill();
     const fl = Math.sin(t / 120) * 3;
     x.fillStyle = "#ecd08a"; x.beginPath(); x.moveTo(-20, -48); x.quadraticCurveTo(-34, -44 + fl, -42, -34 + fl); x.quadraticCurveTo(-30, -38, -20, -40); x.fill();
+    x.strokeStyle = "#3d2a1d"; x.lineWidth = 3.2; x.lineCap = "round"; x.beginPath(); x.moveTo(-12, -36); x.quadraticCurveTo(-2, -30, 6, -31); x.stroke();
+    const hb = (t / 1400) % 1;
+    x.globalAlpha = 1 - hb; x.fillStyle = "#ff5a6e"; x.font = "12px serif"; x.fillText("❤", -10 + Math.sin(t / 300) * 3, -62 - hb * 26); x.globalAlpha = 1;
     x.restore();
   }
 
@@ -723,8 +827,12 @@ const CIEL = (() => {
     });
     x.restore();
     // scooter
-    scoot += 1.5; if (scoot > W + 1100) scoot = -300;
-    if (scoot < W + 200) scooter(scoot, hz + (H - hz) * .45, t);
+    scoot += 2.1; if (scoot > W + 520) scoot = -260;
+    const sy = hz + (H - hz) * .32, k = Math.min(2, W / 210);
+    const halo = x.createRadialGradient(scoot, sy - 30 * k, 0, scoot, sy - 30 * k, 90 * k);
+    halo.addColorStop(0, "#ffd48a30"); halo.addColorStop(1, "#ffd48a00");
+    x.fillStyle = halo; x.fillRect(scoot - 90 * k, sy - 120 * k, 180 * k, 180 * k);
+    x.save(); x.translate(scoot, sy); x.scale(k, k); scooter(0, 0, t); x.restore();
     // neige
     flocons.forEach(f => {
       f.y += .4 + f.z * 1.1; f.x += Math.sin((f.y + f.o * 60) / 50) * .5 * f.z;
@@ -732,6 +840,7 @@ const CIEL = (() => {
       x.globalAlpha = .25 + f.z * .6; x.fillStyle = "#fff"; x.beginPath(); x.arc(f.x, f.y, .5 + f.z * 1.8, 0, 7); x.fill();
     });
     x.globalAlpha = 1;
+    if (performance.now() < flashT) { x.fillStyle = `rgba(200,30,30,${(flashT - performance.now()) / 1400})`; x.fillRect(0, 0, W, H); }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -768,14 +877,13 @@ const FX = (() => {
   const q = new URLSearchParams(location.search).get("suivi");
   if (q) {
     const [jour, ch] = q.split("-");
-    if (JOURS[jour]) {
+    if (JOURS[jour] && ACTIVITES[ch]) {
       if (S.jour !== jour || S.choix !== ch) { S.jour = jour; S.choix = ch; S.faits = []; }
-      const o = JOURS[jour].options.find(o => o.id === ch);
-      S.resume = o ? (o.resume || o.t) : S.resume; S.signe = true; garder();
+      S.resume = ACTIVITES[ch].t; S.signe = true; garder();
       return suivi();
     }
   }
-  if (S.signe && S.jour) return billet();
+  if (S.signe && S.jour && S.choix) return billet();
   S.debut = Date.now();
   enveloppe();
 })();
