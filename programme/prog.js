@@ -117,7 +117,6 @@ const TEXTES = {
       "Croquer dans un morceau de gingembre 🫚",
       "Parler à un inconnu dans la rue pendant 1 minute 🗣️",
       "Faire un compliment à un inconnu 💐",
-      "Commander la prochaine boisson avec un accent imposé par le gagnant 🎭",
       "Un shot, mais c'est le gagnant qui choisit lequel 🥃"
     ]
   }
@@ -131,6 +130,7 @@ const ACTIVITES = {
 const RECUP = (h) => ({ h, titre: "Récupération chez toi", lieu: "Scooter · casque à mettre par le pilote", note: "Le pilote est déjà garé. Il connaît l'itinéraire." });
 const TENNIS = (h) => ({ h, titre: "Match de tennis", lieu: "Court couvert réservé", note: "1 h de jeu." });
 const MARCHE = (h) => ({ h, titre: "Marché de Noël", lieu: "Marché repéré à l'avance", note: "Balade, chalets et bretzels. Pas une minute d'errance." });
+/* Le marché dure 1 h, sauf le samedi (1 h 30). Le trajet entre deux lieux compte environ 25 min. */
 const VINCHAUD = (h) => ({ h, titre: "Vin chaud vs Ricard", lieu: "Bar repéré, testé et validé", note: "Nom révélé sur place. Le lieu a été inspecté en amont." });
 
 const JOURS = {
@@ -138,32 +138,32 @@ const JOURS = {
     tableau: "VEN 04", long: "Vendredi 4 décembre", date: "2026-12-04", plage: "18:00–20:00",
     titre: "Tennis ou marché de Noël", question: "Ton activité de <em>18h</em>", intro: "Deux options, toutes repérées à l'avance.",
     programmes: {
-      tennis: [RECUP("17:45"), TENNIS("18:00"), VINCHAUD("19:10"), { h: "20:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Évaluation du programme à faire oralement sur le trajet." }],
-      marche: [RECUP("17:45"), MARCHE("18:00"), VINCHAUD("19:05"), { h: "20:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Évaluation du programme à faire oralement sur le trajet." }]
+      tennis: [RECUP("17:30"), TENNIS("18:00"), VINCHAUD("19:25"), { h: "20:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Évaluation du programme à faire oralement sur le trajet." }],
+      marche: [RECUP("17:30"), MARCHE("18:00"), VINCHAUD("19:25"), { h: "20:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Évaluation du programme à faire oralement sur le trajet." }]
     }
   },
   sam: {
     tableau: "SAM 05", long: "Samedi 5 décembre", date: "2026-12-05", plage: "14:00–17:00",
     titre: "Tennis ou marché de Noël", question: "Ton activité de <em>14h</em>", intro: "Deux options, toutes repérées à l'avance.",
     programmes: {
-      tennis: [RECUP("13:40"), TENNIS("14:00"), { h: "15:15", titre: "Chocolat chaud de récupération", lieu: "Salon de thé sélectionné", note: "Pas un verre : une boisson chaude, comme convenu." }, { h: "17:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Ce soir, il y a un anniversaire. Mais c'est un autre dossier." }],
-      marche: [RECUP("13:40"), MARCHE("14:00"), VINCHAUD("15:30"), { h: "17:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Ce soir, il y a un anniversaire. Mais c'est un autre dossier." }]
+      tennis: [RECUP("13:30"), TENNIS("14:00"), { h: "15:25", titre: "Chocolat chaud de récupération", lieu: "Salon de thé sélectionné", note: "Pas un verre : une boisson chaude, comme convenu." }, { h: "17:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Ce soir, il y a un anniversaire. Mais c'est un autre dossier." }],
+      marche: [RECUP("13:30"), MARCHE("14:00"), VINCHAUD("15:55"), { h: "17:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "Ce soir, il y a un anniversaire. Mais c'est un autre dossier." }]
     }
   },
   dim: {
     tableau: "DIM 06", long: "Dimanche 6 décembre", date: "2026-12-06", plage: "11:00–13:00",
     titre: "Tennis ou marché de Noël", question: "Ton activité de <em>11h</em>", intro: "Deux options, toutes repérées à l'avance.",
     programmes: {
-      tennis: [RECUP("10:40"), TENNIS("11:00"), { h: "12:10", titre: "Brunch express", lieu: "Adresse sélectionnée à proximité", note: "Le perdant paie. Le gagnant reste humble, dans la mesure du possible." }, { h: "13:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }],
-      marche: [RECUP("10:40"), MARCHE("11:00"), { h: "12:10", titre: "Brunch express", lieu: "Adresse sélectionnée à proximité", note: "Le café est prévu. Le réveil, avant." }, { h: "13:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }]
+      tennis: [RECUP("10:30"), TENNIS("11:00"), { h: "12:25", titre: "Brunch express", lieu: "Adresse sélectionnée à proximité", note: "Le perdant paie. Le gagnant reste humble, dans la mesure du possible." }, { h: "13:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }],
+      marche: [RECUP("10:30"), MARCHE("11:00"), { h: "12:25", titre: "Brunch express", lieu: "Adresse sélectionnée à proximité", note: "Le café est prévu. Le réveil, avant." }, { h: "13:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }]
     }
   },
   lun: {
     tableau: "LUN 07", long: "Lundi 7 décembre", date: "2026-12-07", plage: "19:00–22:00",
     titre: "Tennis ou marché de Noël", question: "Ton activité de <em>19h</em>", intro: "Deux options, toutes repérées à l'avance. Le dîner suit.",
     programmes: {
-      tennis: [RECUP("18:40"), TENNIS("19:00"), { h: "20:15", titre: "Dîner", lieu: "Table réservée", note: "Le perdant du match choisit le dessert. C'est le minimum." }, { h: "22:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }],
-      marche: [RECUP("18:40"), MARCHE("19:00"), { h: "20:15", titre: "Dîner", lieu: "Table réservée", note: "Au chaud, après le froid." }, { h: "22:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }]
+      tennis: [RECUP("18:30"), TENNIS("19:00"), { h: "20:25", titre: "Dîner", lieu: "Table réservée", note: "Le perdant du match choisit le dessert. C'est le minimum." }, { h: "22:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }],
+      marche: [RECUP("18:30"), MARCHE("19:00"), { h: "20:25", titre: "Dîner", lieu: "Table réservée", note: "Au chaud, après le froid." }, { h: "22:00", titre: "Fin de mission", lieu: "Retour en scooter", note: "" }]
     }
   }
 };
@@ -627,7 +627,10 @@ function tribunal(retard, etape, fait) {
   function roue(perdant) {
     zone.innerHTML = `<div class="reel big"><small>${X.roue} · ${perdant}</small><b id="sc">…</b></div>`;
     tb.innerHTML = "";
-    defile($("#sc", ov), X.liste, 3200, s => {
+    const dejaTirees = S.faits.map(f => f.sanction).filter(Boolean);
+    let restantes = X.liste.filter(x => !dejaTirees.includes(x));
+    if (!restantes.length) restantes = X.liste.slice(); // toutes tirées : on repart de la liste complète
+    defile($("#sc", ov), restantes, 3200, s => {
       vib([60, 40, 60]); FX.burst(innerWidth / 2, innerHeight / 2, 50);
       fait.sanction = s; fait.perdant = perdant; garder();
       note("Sanction", perdant + " · " + s + " (retard de " + retard + " min à « " + etape + " »)");
