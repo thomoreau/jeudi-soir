@@ -116,7 +116,6 @@ const TEXTES = {
       "Un shot 🥃",
       "Croquer dans un morceau de gingembre 🫚",
       "Parler à un inconnu dans la rue pendant 1 minute 🗣️",
-      "Chanter le refrain d'une chanson de Brassens, Aznavour ou Piaf 🎶",
       "Faire un compliment à un inconnu 💐",
       "Commander la prochaine boisson avec un accent imposé par le gagnant 🎭",
       "Un shot, mais c'est le gagnant qui choisit lequel 🥃"
